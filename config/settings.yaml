@@ -1,0 +1,27 @@
+camera:
+  source: 0                    # 0 for default webcam/pi camera, or device path
+  width: 640
+  height: 480
+  fps: 30
+
+detection:
+  confidence_threshold: 0.5    # Minimum confidence for person detection
+  model: "mobilenet_ssd"       # Detection model to use
+
+boundary:
+  y_position: 450              # Pixels from top (or set via calibration)
+  color: [0, 0, 255]           # Red line color (BGR)
+
+alert:
+  enabled: true
+  cooldown_seconds: 10         # Seconds between repeated alerts
+  audio_file: "assets/warning.wav"
+
+display:
+  show_preview: true           # Show live video window
+  show_boundary: true          # Draw boundary line on preview
+  show_detections: true        # Draw bounding boxes
+
+logging:
+  enabled: true
+  file: "logs/violations.log"
